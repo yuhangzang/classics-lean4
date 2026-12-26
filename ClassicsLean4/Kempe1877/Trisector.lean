@@ -1,32 +1,7 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
-/-!
-# Kempe's Angle Doubler (Reversor) and Angle Trisector (1875; *How to Draw a Straight Line*, 1877, Ch. 6)
-
-Alfred Bray Kempe (1875; 1877, Ch. 6, Figs. 30–32) showed that nesting geometrically similar
-crossed antiparallelograms around a shared pivot `O` yields a linkage that **multiplies** (or
-**trisects**, and in general **$n$-sects**) any arbitrary angle—achieving with pin-jointed bars
-what Wantzel (1837) proved impossible with straightedge and compass alone.
-
-## Algebraic core in `ℂ`
-
-Representing the Euclidean plane as `ℂ` with the common pivot at `0`:
-
-* For any crossed antiparallelogram `(0, A, E, B)` with bar lengths `‖A‖ = ‖E - B‖ = a` and
-  `‖B‖ = ‖E - A‖ = b` (`a ≠ b`, `A ≠ B`, `E ≠ A + B`), the fourth vertex satisfies the exact
-  complex identity
-  $$E = \frac{a^2 - b^2}{\overline{A} - \overline{B}}.$$
-* Pinning `F` along bar `BE` at distance `c = b^2 / a` from `B`, i.e., `F - B = (b^2 / a^2) • (E - B)`,
-  we prove `F = (B / A) * E`.
-* Consequently, the second similar crossed antiparallelogram `(0, B, F, C)` with bars `b, c`
-  has fourth vertex `C = (B / A) * B`, so `C / B = B / A`: the two consecutive angles `∠AOB` and
-  `∠BOC` are **identical** (`Kempe1877.kempe_angle_doubler`).
-* Stacking a third similar antiparallelogram `(0, C, G, D)` with bars `c, d` (`b * d = c ^ 2`)
-  gives `D / C = C / B = B / A` and `D / A = (B / A) ^ 3` (`Kempe1877.kempe_angle_trisector`).
-  When each turn has magnitude strictly between 0 and π/3, the intermediate rays lie at
-  one and two thirds of the smaller angle (`Kempe1877.kempe_internal_trisection`).
--/
+/-! Kempe’s reversor and trisector (1877, ch. 6, figs. 30–32). -/
 
 noncomputable section
 
@@ -34,9 +9,6 @@ open Complex
 
 namespace Kempe1877
 
-/-- A crossed antiparallelogram `(0, A, E, B)` pivoted at `0 ∈ ℂ`, with bar lengths
-`‖A‖ = ‖E - B‖ = a` and `‖B‖ = ‖E - A‖ = b`, `A ≠ B`, and crossed (non-parallelogram)
-configuration `E ≠ A + B`. -/
 structure ComplexAntiparallelogram (a b : ℝ) where
   A : ℂ
   B : ℂ
@@ -57,8 +29,6 @@ private lemma mul_conj_eq_norm_sq (z : ℂ) : z * starRingEnd ℂ z = (‖z‖ :
   push_cast
   rfl
 
-/-- **Exact complex closed form for the fourth vertex of any crossed antiparallelogram**:
-`E * (conj A - conj B) = (a : ℂ) ^ 2 - (b : ℂ) ^ 2`. -/
 theorem E_mul_conj_sub :
     ap.E * (starRingEnd ℂ ap.A - starRingEnd ℂ ap.B) = (a : ℂ) ^ 2 - (b : ℂ) ^ 2 := by
   have hEA : (ap.E - ap.A) * starRingEnd ℂ (ap.E - ap.A) = (b : ℂ) ^ 2 := by
@@ -92,7 +62,6 @@ theorem E_mul_conj_sub :
   have hne : ap.E - (ap.A + ap.B) ≠ 0 := sub_ne_zero.mpr ap.not_parallelogram
   exact sub_eq_zero.mp ((mul_eq_zero.mp hquad).resolve_left hne)
 
-/-- Exact closed form `E = (a² - b²) / (conj A - conj B)`. -/
 theorem E_eq :
     ap.E = ((a : ℂ) ^ 2 - (b : ℂ) ^ 2) / (starRingEnd ℂ ap.A - starRingEnd ℂ ap.B) := by
   have hden : starRingEnd ℂ ap.A - starRingEnd ℂ ap.B ≠ 0 := by
@@ -100,9 +69,6 @@ theorem E_eq :
     exact (map_ne_zero_iff (starRingEnd ℂ) (RingHom.injective _)).mpr (sub_ne_zero.mpr ap.ne_AB)
   exact eq_div_of_mul_eq hden ap.E_mul_conj_sub
 
-/-- **Key similarity identity of Kempe's nested antiparallelogram**:
-if `A ≠ 0`, `a ≠ 0`, and `F` is pinned on bar `BE` at ratio `b^2 / a^2` from `B`
-(i.e. `F - B = ((b ^ 2 / a ^ 2 : ℝ) : ℂ) * (E - B)`), then `F = (B / A) * E`! -/
 theorem pinned_point_eq_mul (ha : a ≠ 0) (hA : ap.A ≠ 0) :
     ap.B + (((b ^ 2 / a ^ 2 : ℝ) : ℂ)) * (ap.E - ap.B) = (ap.B / ap.A) * ap.E := by
   have hA2 : ap.A * starRingEnd ℂ ap.A = (a : ℂ) ^ 2 := by
@@ -127,12 +93,6 @@ theorem pinned_point_eq_mul (ha : a ≠ 0) (hA : ap.A ≠ 0) :
 
 end ComplexAntiparallelogram
 
-/-- **Kempe's Angle Doubler / Reversor Theorem (1875; 1877, Ch. 6, Figs. 30–31)**:
-Let `ap1 = (0, A, E, B)` be a crossed antiparallelogram with bar lengths `a, b` (`a > 0, b > 0, a ≠ b`).
-Pin `F` on bar `BE` at distance `c = b^2 / a` from `B`, and attach a second similar crossed
-antiparallelogram `ap2 = (0, B, F, C)` with bar lengths `b, c` sharing bar `OB` and joint `F`.
-Then `C = (B / A) * B`, i.e., **`C / B = B / A`**—the link `OC` turns at exactly twice the
-angular displacement of `OB` relative to `OA` (so `∠AOB = ∠BOC`). -/
 theorem kempe_angle_doubler {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠ b)
     (hsim : a * c = b ^ 2)
     (ap1 : ComplexAntiparallelogram a b)
@@ -196,13 +156,7 @@ theorem kempe_angle_doubler {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠
     linear_combination -hconj_eq - h1
   exact (RingHom.injective (starRingEnd ℂ)) hconj_target
 
-/-- **Kempe's Angle Trisector Theorem (1875; 1877, Ch. 6, Fig. 32)**:
-Nesting three similar crossed antiparallelograms `(0, A, E, B)`, `(0, B, F, C)`, `(0, C, G, D)`
-with geometric progression of bar lengths `a : b = b : c = c : d` (`a > 0, b > 0, a ≠ b`)
-forces the four radial bars `OA, OB, OC, OD` to satisfy
-`D / C = C / B = B / A` and hence `D / A = (B / A) ^ 3`.
-These are directed turns modulo a full revolution. See `kempe_internal_trisection`
-for the branch on which the two intermediate bars trisect the smaller angle. -/
+/-- Equal turns are measured modulo a full revolution. Internal trisection needs a branch bound. -/
 theorem kempe_angle_trisector {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠ b)
     (hsim1 : a * c = b ^ 2) (hsim2 : b * d = c ^ 2)
     (ap1 : ComplexAntiparallelogram a b)
@@ -239,10 +193,6 @@ theorem kempe_angle_trisector {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a
   rw [hD, hshareB, hC]
   field_simp [hA0, hB0]
 
-/-- Apply this to the output of `kempe_angle_trisector`. On either orientation of the
-linkage, a step of magnitude strictly between 0 and π/3 keeps all three turns inside
-the principal argument interval. The two intermediate rays then trisect the interior
-angle, measured from OA towards OD. -/
 theorem kempe_internal_trisection {A B C D : ℂ}
     (ratios : C / B = B / A ∧ D / C = B / A ∧ D / A = (B / A) ^ 3)
     (hpos : 0 < |arg (B / A)|) (hbound : |arg (B / A)| < Real.pi / 3) :

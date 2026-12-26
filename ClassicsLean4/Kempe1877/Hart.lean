@@ -1,30 +1,6 @@
 import ClassicsLean4.Kempe1877.Peaucellier
 
-/-!
-# Hart's Four-Bar Inversor (1874; Kempe, *How to Draw a Straight Line*, 1877, Ch. 4)
-
-Harry Hart (1874) discovered that Peaucellier's six-bar cell can be replaced by a crossed
-parallelogram (**antiparallelogram**) of only **four** bars, reducing the full straight-line
-mechanism from seven bars to five.
-
-## Main definitions and theorems
-
-* `Kempe1877.Antiparallelogram`: four vertices `(A, B, C, D)` in `ℝ²` with equal opposite bars
-  `dist A B = dist C D = a`, `dist A D = dist C B = b`, non-degenerate diagonal `B ≠ D`, and
-  non-parallelogram condition `A + C ≠ B + D` (crossed configuration).
-* `Kempe1877.Antiparallelogram.C_sub_A_eq`: purely from the four bar lengths and `A + C ≠ B + D`,
-  the diagonal `C - A` is parallel to `D - B` with exact scalar formula
-  `C - A = (-(a ^ 2 - b ^ 2) / ‖D - B‖ ^ 2) • (D - B)`.
-* `Kempe1877.Antiparallelogram.collinear_points`: the four proportionally dividing points
-  `O(t)`, `P(t)`, `C'(t)`, `O'(t)` on the four bars (`t ∈ ℝ`) are collinear for every configuration.
-* `Kempe1877.Antiparallelogram.hart_inner_eq`: **Hart's Fundamental Inversion Identity**:
-  `⟪C'(t) - O(t), P(t) - O(t)⟫ = t * (1 - t) * (b ^ 2 - a ^ 2)`, independent of the linkage angle.
-* `Kempe1877.Antiparallelogram.hart_eq_inversion`: when `0 < t < 1` and `a ^ 2 < b ^ 2`,
-  `P(t) = EuclideanGeometry.inversion (O t) (Real.sqrt (t * (1 - t) * (b ^ 2 - a ^ 2))) (C' t)`.
-* `Kempe1877.Antiparallelogram.hart_mem_perpBisector` and
-  `Kempe1877.Antiparallelogram.hart_straight_line`: driving `C'(t)` along a circle through `O(t)`
-  centered at `Q ≠ O(t)` makes `P(t)` trace an exact straight line perpendicular to `O(t)Q`.
--/
+/-! Hart’s four-bar inversor (Kempe, 1877, ch. 4, fig. 12). -/
 
 noncomputable section
 
@@ -33,9 +9,6 @@ open EuclideanGeometry AffineSubspace
 
 namespace Kempe1877
 
-/-- A crossed four-bar **antiparallelogram** `(A, B, C, D)` in the Euclidean plane `ℝ²`:
-opposite bars have equal lengths (`AB = CD = a`, `AD = CB = b`), `B ≠ D`, and the linkage is
-in its crossed configuration rather than a parallelogram (`A + C ≠ B + D`). -/
 structure Antiparallelogram (a b : ℝ) where
   A : Plane
   B : Plane
@@ -52,10 +25,8 @@ namespace Antiparallelogram
 
 variable {a b : ℝ} (ap : Antiparallelogram a b)
 
-/-- Midpoint of the diagonal `BD`. -/
 def M : Plane := midpoint ℝ ap.B ap.D
 
-/-- Half-diagonal vector `u = (D - B) / 2`. -/
 def u : Plane := (2 : ℝ)⁻¹ • (ap.D - ap.B)
 
 lemma u_ne_zero : ap.u ≠ 0 := by
@@ -104,10 +75,6 @@ lemma norm_sq_A_sub_M_eq_C_sub_M : ‖ap.A - ap.M‖ ^ 2 = ‖ap.C - ap.M‖ ^ 2
   rw [h4, norm_add_sq_real] at hCB
   linarith
 
-/-- **Core reflection lemma for crossed antiparallelograms**:
-purely from the four bar lengths and the non-parallelogram hypothesis `A + C ≠ B + D`,
-the vector `C - A` is parallel to `u = (D - B) / 2` with exact formula
-`C - A = (-2 * ⟪A - M, u⟫ / ‖u‖ ^ 2) • u`. -/
 theorem C_sub_A_eq_smul_u :
     ap.C - ap.A = (-(a ^ 2 - b ^ 2) / (2 * ‖ap.u‖ ^ 2)) • ap.u := by
   -- Decompose A - M and C - M into components parallel and orthogonal to u.
@@ -184,11 +151,6 @@ theorem C_sub_A_eq_smul_u :
   field_simp [hu]
   ring
 
-/-- The four proportionally dividing points on Hart's four bars (at ratio `t : ℝ`, Kempe Fig. 12):
-* `O t` on bar `AB`,
-* `P t` on bar `AD`,
-* `C' t` on bar `CB`,
-* `O' t` on bar `CD`. -/
 def O (t : ℝ) : Plane := (1 - t) • ap.A + t • ap.B
 def P (t : ℝ) : Plane := (1 - t) • ap.A + t • ap.D
 def C' (t : ℝ) : Plane := (1 - t) • ap.C + t • ap.B
@@ -212,9 +174,6 @@ lemma O'_sub_O (t : ℝ) :
     dsimp [O', C', P, O]; module
   rw [this, ap.C'_sub_O t, ap.P_sub_O t, ← add_smul]
 
-/-- **Hart's Fundamental Signed Inversion Identity**:
-`⟪C'(t) - O(t), P(t) - O(t)⟫ = t * (1 - t) * (b ^ 2 - a ^ 2)`,
-completely independent of the linkage angle! -/
 theorem hart_inner_eq (t : ℝ) :
     ⟪ap.C' t - ap.O t, ap.P t - ap.O t⟫ = t * (1 - t) * (b ^ 2 - a ^ 2) := by
   rw [ap.C'_sub_O t, ap.P_sub_O t, inner_smul_left, inner_smul_right, real_inner_self_eq_norm_sq]
@@ -222,9 +181,6 @@ theorem hart_inner_eq (t : ℝ) :
   have hu : ‖ap.u‖ ≠ 0 := norm_ne_zero_iff.mpr ap.u_ne_zero
   field_simp [hu]
 
-/-- **Vector inversion formula for Hart's four-bar inversor**:
-whenever `C'(t) ≠ O(t)`,
-`P(t) - O(t) = (t * (1 - t) * (b ^ 2 - a ^ 2) / dist (C' t) (O t) ^ 2) • (C'(t) - O(t))`. -/
 theorem hart_vsub_eq_smul {t : ℝ} (hCO : ap.C' t ≠ ap.O t) :
     ap.P t - ap.O t =
       (t * (1 - t) * (b ^ 2 - a ^ 2) / dist (ap.C' t) (ap.O t) ^ 2) • (ap.C' t - ap.O t) := by
@@ -243,8 +199,6 @@ theorem hart_vsub_eq_smul {t : ℝ} (hCO : ap.C' t ≠ ap.O t) :
   congr 1
   field_simp [hu, h1t, hba]
 
-/-- **Hart's four-bar inversor as exact Mathlib circle inversion** (when `0 < t < 1` and `a ^ 2 < b ^ 2`):
-`P(t) = EuclideanGeometry.inversion (O t) (Real.sqrt (t * (1 - t) * (b ^ 2 - a ^ 2))) (C' t)`. -/
 theorem hart_eq_inversion {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hab : a ^ 2 < b ^ 2) :
     ap.P t = EuclideanGeometry.inversion (ap.O t)
       (Real.sqrt (t * (1 - t) * (b ^ 2 - a ^ 2))) (ap.C' t) := by
@@ -261,10 +215,6 @@ theorem hart_eq_inversion {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hab : a ^ 2 < b
   rw [EuclideanGeometry.inversion, vadd_eq_add, vsub_eq_sub, div_pow, Real.sq_sqrt (le_of_lt hpos)]
   exact eq_add_of_sub_eq h
 
-/-- **Hart's Five-Bar Straight-Line Theorem (Mathlib `perpBisector` form)**:
-fixing `O(t)` and driving `C'(t)` along a circle through `O(t)` centered at `Q ≠ O(t)`
-forces `P(t)` onto the fixed straight line
-`perpBisector (O t) (inversion (O t) √(t(1-t)(b² - a²)) Q)`. -/
 theorem hart_mem_perpBisector {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hab : a ^ 2 < b ^ 2)
     {Q : Plane} (hQO : Q ≠ ap.O t) (hcircle : dist (ap.C' t) Q = dist Q (ap.O t)) :
     ap.P t ∈ perpBisector (ap.O t)
@@ -283,8 +233,6 @@ theorem hart_mem_perpBisector {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hab : a ^ 2
   have hR : Real.sqrt (t * (1 - t) * (b ^ 2 - a ^ 2)) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hpos)
   exact (EuclideanGeometry.inversion_mem_perpBisector_inversion_iff hR hCO hQO).2 hcircle
 
-/-- **Unified straight-line equation for Hart's five-bar linkage** (valid for both `a < b` and `b < a`):
-`⟪P(t) - O(t), Q - O(t)⟫ = t * (1 - t) * (b ^ 2 - a ^ 2) / 2`. -/
 theorem hart_straight_line {t : ℝ} {Q : Plane} (hCO : ap.C' t ≠ ap.O t)
     (hcircle : dist (ap.C' t) Q = dist Q (ap.O t)) :
     ⟪ap.P t - ap.O t, Q - ap.O t⟫ = t * (1 - t) * (b ^ 2 - a ^ 2) / 2 := by
