@@ -1,0 +1,3 @@
+import ClassicsLean4.Kempe1877.Peaucellier
+import ClassicsLean4.Kempe1877.Hart
+import ClassicsLean4.Kempe1877.Trisector
