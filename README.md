@@ -66,7 +66,9 @@ This repository is part of an open-scholarship series connecting primary-source 
 |---|---|---|
 | [`Peaucellier.lean`](ClassicsLean4/Kempe1877/Peaucellier.lean) | **Peaucellier–Lipkin 7-bar linkage** (1864; Ch. 3, Figs. 5–9) | `midpoint_eq`, `inner_eq`, `mul_dist_eq`, `eq_inversion`, `mem_perpBisector`, `inner_tracer_eq` (unified positive & negative cells) |
 | [`Hart.lean`](ClassicsLean4/Kempe1877/Hart.lean) | **Hart’s 4-bar inversor / 5-bar straight-line linkage** (1874; Ch. 4, Fig. 12) | Purely from the four bar lengths + `A + C ≠ B + D`: `C_sub_A_eq_smul_u`, `hart_inner_eq`, `hart_eq_inversion`, `hart_mem_perpBisector`, `hart_straight_line` |
-| [`Trisector.lean`](ClassicsLean4/Kempe1877/Trisector.lean) | **Kempe’s angle doubler & angle trisector** (1875; Ch. 6, Figs. 30–32) | Exact closed form `E_eq`, `pinned_point_eq_mul`, `kempe_angle_doubler`, `kempe_angle_trisector` |
+| [`Trisector.lean`](ClassicsLean4/Kempe1877/Trisector.lean) | **Kempe’s angle doubler & angle trisector** (1875; Ch. 6, Figs. 30–32) | `E_eq`, `pinned_point_eq_mul`, `kempe_angle_doubler`, `kempe_angle_trisector`, `kempe_internal_trisection` |
+
+**Which angle is trisected?** `kempe_angle_trisector` proves equal successive complex ratios and $D/A=(B/A)^3$. Three 90° turns, for example, accumulate to 270° even though the outer rays enclose a smaller angle of 90°. For $0 < |\arg(B/A)| < \pi/3$, `kempe_internal_trisection` proves that the rays OB and OC lie one third and two thirds of the way from OA to OD along the smaller angle, in either orientation.
 
 ---
 

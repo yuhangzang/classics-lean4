@@ -23,8 +23,9 @@ Representing the Euclidean plane as `ℂ` with the common pivot at `0`:
   has fourth vertex `C = (B / A) * B`, so `C / B = B / A`: the two consecutive angles `∠AOB` and
   `∠BOC` are **identical** (`Kempe1877.kempe_angle_doubler`).
 * Stacking a third similar antiparallelogram `(0, C, G, D)` with bars `c, d` (`b * d = c ^ 2`)
-  gives `D / C = C / B = B / A` and `D / A = (B / A) ^ 3`, i.e., **exact angle trisection**
-  (`Kempe1877.kempe_angle_trisector`).
+  gives `D / C = C / B = B / A` and `D / A = (B / A) ^ 3` (`Kempe1877.kempe_angle_trisector`).
+  When each turn has magnitude strictly between 0 and π/3, the intermediate rays lie at
+  one and two thirds of the smaller angle (`Kempe1877.kempe_internal_trisection`).
 -/
 
 noncomputable section
@@ -199,8 +200,9 @@ theorem kempe_angle_doubler {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠
 Nesting three similar crossed antiparallelograms `(0, A, E, B)`, `(0, B, F, C)`, `(0, C, G, D)`
 with geometric progression of bar lengths `a : b = b : c = c : d` (`a > 0, b > 0, a ≠ b`)
 forces the four radial bars `OA, OB, OC, OD` to satisfy
-`D / C = C / B = B / A` and hence **`D / A = (B / A) ^ 3`**:
-the inner bars `OB, OC` exactly **trisect** the angle `∠AOD`! -/
+`D / C = C / B = B / A` and hence `D / A = (B / A) ^ 3`.
+These are directed turns modulo a full revolution. See `kempe_internal_trisection`
+for the branch on which the two intermediate bars trisect the smaller angle. -/
 theorem kempe_angle_trisector {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠ b)
     (hsim1 : a * c = b ^ 2) (hsim2 : b * d = c ^ 2)
     (ap1 : ComplexAntiparallelogram a b)
@@ -236,5 +238,32 @@ theorem kempe_angle_trisector {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a
   refine ⟨hratio1, hratio2, ?_⟩
   rw [hD, hshareB, hC]
   field_simp [hA0, hB0]
+
+/-- Apply this to the output of `kempe_angle_trisector`. On either orientation of the
+linkage, a step of magnitude strictly between 0 and π/3 keeps all three turns inside
+the principal argument interval. The two intermediate rays then trisect the interior
+angle, measured from OA towards OD. -/
+theorem kempe_internal_trisection {A B C D : ℂ}
+    (ratios : C / B = B / A ∧ D / C = B / A ∧ D / A = (B / A) ^ 3)
+    (hpos : 0 < |arg (B / A)|) (hbound : |arg (B / A)| < Real.pi / 3) :
+    arg (B / A) = arg (D / A) / 3 ∧
+    arg (C / A) = 2 * arg (D / A) / 3 := by
+  have hz : B / A ≠ 0 := by
+    intro h
+    simp [h] at hpos
+  have hB : B ≠ 0 := fun h => hz (by rw [h, zero_div])
+  have hCA : C / A = (B / A) ^ 2 := by
+    calc
+      C / A = C / B * (B / A) := (div_mul_div_cancel₀ hB).symm
+      _ = (B / A) ^ 2 := by rw [ratios.1, pow_two]
+  obtain ⟨lo, hi⟩ := abs_lt.mp hbound
+  have h2 : arg ((B / A) ^ 2) = arg (B / A) + arg (B / A) := by
+    rw [pow_two]
+    exact Complex.arg_mul hz hz ⟨by linarith, by linarith⟩
+  have h3 : arg ((B / A) ^ 3) = arg ((B / A) ^ 2) + arg (B / A) := by
+    rw [pow_succ]
+    exact Complex.arg_mul (pow_ne_zero 2 hz) hz ⟨by linarith, by linarith⟩
+  rw [ratios.2.2, hCA, h3, h2]
+  constructor <;> ring
 
 end Kempe1877

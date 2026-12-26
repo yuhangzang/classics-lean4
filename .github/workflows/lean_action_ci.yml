@@ -28,4 +28,5 @@ jobs:
           #print axioms Kempe1877.Antiparallelogram.hart_straight_line
           #print axioms Kempe1877.kempe_angle_doubler
           #print axioms Kempe1877.kempe_angle_trisector
+          #print axioms Kempe1877.kempe_internal_trisection
           EOF
