@@ -14,19 +14,11 @@ jobs:
         with:
           build: true
           use-github-cache: true
-      - name: Check zero sorry and standard axioms only
+      - name: No sorry and no custom axioms in the source
         run: |
-          if grep -rnE '\bsorry\b|^axiom ' ClassicsLean4/; then
+          if grep -rnE '\bsorry\b|^axiom ' ClassicsLean4/ --include='*.lean'; then
             echo "Found sorry or custom axiom!"
             exit 1
           fi
-          lake env lean --stdin <<'EOF'
-          import ClassicsLean4
-          #print axioms Kempe1877.PeaucellierCell.mem_perpBisector
-          #print axioms Kempe1877.PeaucellierCell.inner_tracer_eq
-          #print axioms Kempe1877.Antiparallelogram.hart_mem_perpBisector
-          #print axioms Kempe1877.Antiparallelogram.hart_straight_line
-          #print axioms Kempe1877.kempe_angle_doubler
-          #print axioms Kempe1877.kempe_angle_trisector
-          #print axioms Kempe1877.kempe_internal_trisection
-          EOF
+      - name: Claims match the correspondence tables and use only standard axioms
+        run: python3 scripts/check_statements.py

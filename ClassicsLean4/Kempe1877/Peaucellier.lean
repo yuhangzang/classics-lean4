@@ -1,3 +1,4 @@
+import ClassicsLean4.Kempe1877.Statements
 import Mathlib.Geometry.Euclidean.Inversion.ImageHyperplane
 import Mathlib.Geometry.Euclidean.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -10,8 +11,6 @@ open scoped RealInnerProductSpace
 open EuclideanGeometry AffineSubspace
 
 namespace Kempe1877
-
-abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
 lemma inner_zero_det_zero {v u w : Plane} (hv : v ≠ 0)
     (hu : ⟪v, u⟫ = 0) (hw : ⟪v, w⟫ = 0) :
@@ -70,21 +69,6 @@ lemma eq_smul_of_perp {v u w : Plane} (hv : v ≠ 0) (hu0 : u ≠ 0)
   · change w 1 = (u 0 * w 0 + u 1 * w 1) / (u 0 ^ 2 + u 1 ^ 2) * u 1
     field_simp [hden]
     linear_combination u 0 * hdet
-
-structure PeaucellierCell (L r : ℝ) where
-  O : Plane
-  A : Plane
-  B : Plane
-  C : Plane
-  P : Plane
-  dist_OA : dist O A = L
-  dist_OB : dist O B = L
-  dist_AC : dist A C = r
-  dist_BC : dist B C = r
-  dist_AP : dist A P = r
-  dist_BP : dist B P = r
-  ne_AB : A ≠ B
-  ne_CP : C ≠ P
 
 namespace PeaucellierCell
 
