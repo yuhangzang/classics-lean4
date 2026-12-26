@@ -9,18 +9,6 @@ open EuclideanGeometry AffineSubspace
 
 namespace Kempe1877
 
-structure Antiparallelogram (a b : ℝ) where
-  A : Plane
-  B : Plane
-  C : Plane
-  D : Plane
-  dist_AB : dist A B = a
-  dist_CD : dist C D = a
-  dist_AD : dist A D = b
-  dist_CB : dist C B = b
-  ne_BD : B ≠ D
-  not_parallelogram : A + C ≠ B + D
-
 namespace Antiparallelogram
 
 variable {a b : ℝ} (ap : Antiparallelogram a b)
@@ -150,11 +138,6 @@ theorem C_sub_A_eq_smul_u :
   rw [hk]
   field_simp [hu]
   ring
-
-def O (t : ℝ) : Plane := (1 - t) • ap.A + t • ap.B
-def P (t : ℝ) : Plane := (1 - t) • ap.A + t • ap.D
-def C' (t : ℝ) : Plane := (1 - t) • ap.C + t • ap.B
-def O' (t : ℝ) : Plane := (1 - t) • ap.C + t • ap.D
 
 lemma P_sub_O (t : ℝ) : ap.P t - ap.O t = (2 * t) • ap.u := by
   have : ap.P t - ap.O t = t • (ap.D - ap.B) := by dsimp [P, O]; module

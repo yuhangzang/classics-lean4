@@ -20,13 +20,14 @@ Both straight-line mechanisms use the **circle inversion theorem**. A circle thr
 - **Exact inversion by Hart’s four-bar linkage.** For bar lengths $a < b$ and a common division ratio $0 < t < 1$, the crossed linkage makes the input and output points inverse to each other in a circle of radius $R$, where $R^2 = t(1-t)(b^2-a^2)$.
 - **Exactness of Kempe’s angle trisector.** The nested linkages force equal signed turns between successive rays. When each turn $\theta$ satisfies $0 < |\theta| < 60^\circ$, the two inner rays trisect the smaller angle between the outer rays.
 
-[Proofs](ClassicsLean4/Kempe1877/) · [Chinese translation](https://yuhangzang.github.io/zh/translations/kempe-straight-line-1877/) · [English write-up](https://yuhangzang.github.io/translations/formalization/kempe-1877/) · [Chinese write-up](https://yuhangzang.github.io/zh/translations/formalization/kempe-1877/)
+[Claim-by-claim comparison](ClassicsLean4/Kempe1877/README.md) · [Statements](ClassicsLean4/Kempe1877/Statements.lean) · [Proofs](ClassicsLean4/Kempe1877/) · [Chinese translation](https://yuhangzang.github.io/zh/translations/kempe-straight-line-1877/) · [English write-up](https://yuhangzang.github.io/translations/formalization/kempe-1877/) · [Chinese write-up](https://yuhangzang.github.io/zh/translations/formalization/kempe-1877/)
 
 ## Quick Start
 
 ```bash
 lake exe cache get
 lake build
+python3 scripts/check_statements.py
 ```
 
 [Classics in Translation](https://yuhangzang.github.io/translations/) · [Executable Classics](https://github.com/yuhangzang/classics-sim)

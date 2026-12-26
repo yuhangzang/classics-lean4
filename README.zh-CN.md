@@ -20,13 +20,14 @@ A. B. 肯普（1877）·《怎样画一条直线》
 - **哈特四杆机构的精确反演定理**　设两种杆长为 $a < b$，各杆上的取点比例为 $0 < t < 1$。交叉四杆机构使输入点和输出点关于同一个圆互为反演点，反演半径 $R$ 满足 $R^2 = t(1-t)(b^2-a^2)$。
 - **肯普三等分角连杆的精确性定理**　嵌套连杆使相邻射线之间的有向转角相等。若每步转角 $\theta$ 满足 $0 < |\theta| < 60^\circ$，中间两条射线就恰好三等分首尾射线的较小夹角。
 
-[证明源码](ClassicsLean4/Kempe1877/) · [原著中译](https://yuhangzang.github.io/zh/translations/kempe-straight-line-1877/) · [中文解读](https://yuhangzang.github.io/zh/translations/formalization/kempe-1877/) · [英文解读](https://yuhangzang.github.io/translations/formalization/kempe-1877/)
+[逐条对照](ClassicsLean4/Kempe1877/README.zh-CN.md) · [命题](ClassicsLean4/Kempe1877/Statements.lean) · [证明源码](ClassicsLean4/Kempe1877/) · [原著中译](https://yuhangzang.github.io/zh/translations/kempe-straight-line-1877/) · [中文解读](https://yuhangzang.github.io/zh/translations/formalization/kempe-1877/) · [英文解读](https://yuhangzang.github.io/translations/formalization/kempe-1877/)
 
 ## 快速开始
 
 ```bash
 lake exe cache get
 lake build
+python3 scripts/check_statements.py
 ```
 
 [译丛](https://yuhangzang.github.io/zh/translations/) · [经典算法与仿真](https://github.com/yuhangzang/classics-sim/blob/main/README.zh-CN.md)

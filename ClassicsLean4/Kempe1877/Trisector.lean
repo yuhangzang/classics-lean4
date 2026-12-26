@@ -1,3 +1,4 @@
+import ClassicsLean4.Kempe1877.Statements
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
@@ -8,17 +9,6 @@ noncomputable section
 open Complex
 
 namespace Kempe1877
-
-structure ComplexAntiparallelogram (a b : ℝ) where
-  A : ℂ
-  B : ℂ
-  E : ℂ
-  norm_A : ‖A‖ = a
-  norm_B : ‖B‖ = b
-  norm_EA : ‖E - A‖ = b
-  norm_EB : ‖E - B‖ = a
-  ne_AB : A ≠ B
-  not_parallelogram : E ≠ A + B
 
 namespace ComplexAntiparallelogram
 
