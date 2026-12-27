@@ -1,4 +1,4 @@
-"""Bilingual SVG figure generators for F001 (Kempe 1877)."""
+"""Bilingual SVG figure generators for Kempe (1877)."""
 
 from __future__ import annotations
 

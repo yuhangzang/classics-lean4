@@ -1,8 +1,8 @@
-# F001 · 肯普（1877）逐条对照
+# 肯普（1877）逐条对照
 
 [English](README.md) · **简体中文**
 
-**底本**　A. B. 肯普《怎样画一条直线》（麦克米伦，1877 年），引文据[古腾堡计划录文](https://www.gutenberg.org/ebooks/25155)并核对[扫描页](https://www.gutenberg.org/files/25155/25155-page-images/)（页码为原书页码）。中文见[译本](https://yuhangzang.github.io/zh/translations/kempe-straight-line-1877/)，反例与完整解读见[网站解读](https://yuhangzang.github.io/zh/translations/formalization/kempe-1877/)。
+**底本**　A. B. 肯普《怎样画一条直线》（麦克米伦，1877 年），引文据[古腾堡计划录文](https://www.gutenberg.org/ebooks/25155)并核对[扫描页](https://www.gutenberg.org/files/25155/25155-page-images/)（页码为原书页码）。中文见[译本](https://yuhangzang.github.io/zh/translations/kempe-straight-line-1877/)，反例与完整解读见[网站解读](https://yuhangzang.github.io/zh/blog/math/kempe-1877/)。
 
 ## 命题
 

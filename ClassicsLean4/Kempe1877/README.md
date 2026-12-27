@@ -1,8 +1,8 @@
-# F001 · Kempe (1877), claim by claim
+# Kempe (1877), claim by claim
 
 **English** · [简体中文](README.zh-CN.md)
 
-**Source.** A. B. Kempe, *How to Draw a Straight Line* (Macmillan, 1877), quoted from the [Project Gutenberg transcription](https://www.gutenberg.org/ebooks/25155) and checked against the [page scans](https://www.gutenberg.org/files/25155/25155-page-images/) (book page numbers). For counterexamples and full exposition, see the [website write-up](https://yuhangzang.github.io/translations/formalization/kempe-1877/).
+**Source.** A. B. Kempe, *How to Draw a Straight Line* (Macmillan, 1877), quoted from the [Project Gutenberg transcription](https://www.gutenberg.org/ebooks/25155) and checked against the [page scans](https://www.gutenberg.org/files/25155/25155-page-images/) (book page numbers). For counterexamples and full exposition, see the [website write-up](https://yuhangzang.github.io/blog/math/kempe-1877/).
 
 ## Claims
 
