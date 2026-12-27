@@ -4,3 +4,12 @@ import ClassicsLean4.Kempe1877.Hart
 import ClassicsLean4.Kempe1877.Trisector
 import ClassicsLean4.Kempe1877.Main
 import ClassicsLean4.Kempe1877.Examples
+import ClassicsLean4.KruppaDemazure.Statements
+import ClassicsLean4.KruppaDemazure.Equations
+import ClassicsLean4.KruppaDemazure.Tangency
+import ClassicsLean4.KruppaDemazure.GramBridge
+import ClassicsLean4.KruppaDemazure.Examples
+import ClassicsLean4.KruppaDemazure.Decic1990
+import ClassicsLean4.KruppaDemazure.LowerBound
+import ClassicsLean4.KruppaDemazure.UpperBound
+import ClassicsLean4.KruppaDemazure.Main

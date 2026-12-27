@@ -8,7 +8,15 @@
   <img src="assets/cover.svg" alt="定理形式化" width="480">
 </p>
 
-用 Lean 4 证明经典著作中的定理，把原著借助图形说明的隐含条件写进证明。
+用 Lean 4 证明经典著作中的定理，把原著借助图形或代数约分默示的隐含条件写进证明。
+
+## 克鲁帕—德马聚尔桥梁的形式化：从核点六次式到本质矩阵三次方程
+
+E. 克鲁帕（1913）·《从两幅已知内参的透视图测定三维物体》与 M. 德马聚尔（1988）·《关于两个三维重建问题》
+
+克鲁帕 1913 年求解标定相机五点问题的两条核点六次曲线，与德马聚尔 1988 年的本质矩阵九个三次方程在哪些代数条件下能够双向推导？本目录以伴随矩阵替代相机标架求逆，在任意交换环上给出零除法的 `2 × 2` Gram 矩阵与德马聚尔三次分解定理，给出保证各步推导成立的充分条件并用包含二元域 `𝔽₂` 在内的四组机器验证反例展示删去条件时的失效边界，同时完成 1990 年十次式 10 个互异实根与标定场景 10 个复本质矩阵代表解唯一覆盖（`∃! i`）的机器认证。
+
+[逐条对照](ClassicsLean4/KruppaDemazure/README.zh-CN.md) · [命题](ClassicsLean4/KruppaDemazure/Statements.lean) · [证明源码](ClassicsLean4/KruppaDemazure/) · [原著中译](https://yuhangzang.github.io/zh/translations/kruppa-1913/) · [中文解读](https://yuhangzang.github.io/zh/blog/math/kruppa-demazure/) · [英文解读](https://yuhangzang.github.io/blog/math/kruppa-demazure/)
 
 ## 肯普连杆定理群的形式化：从直线机构到三等分角
 
@@ -24,6 +32,7 @@ A. B. 肯普（1877）·《怎样画一条直线》
 lake exe cache get
 lake build
 python3 scripts/check_statements.py
+python3 scripts/verify_kruppa_certificates.py
 ```
 
 [数理笔记](https://yuhangzang.github.io/zh/blog/math/) · [译丛](https://yuhangzang.github.io/zh/translations/) · [算法代码复现](https://github.com/yuhangzang/classics-sim/blob/main/README.zh-CN.md)
