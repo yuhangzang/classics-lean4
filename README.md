@@ -14,11 +14,7 @@ Lean 4 proofs of results from historical texts, with the assumptions behind the 
 
 A. B. Kempe (1877) · *How to Draw a Straight Line*
 
-Both straight-line mechanisms use the **circle inversion theorem**. A circle through the center of inversion, with the center itself excluded, maps to a straight line.
-
-- **Exact straight-line motion of the Peaucellier–Lipkin linkage.** For bar lengths $L > r$, the input $C$ and tracer $P$ satisfy $OC \cdot OP = L^2 - r^2$. As $C$ moves along a circle through the fixed pivot $O$ with $C \ne O$, the tracer $P$ stays on a fixed line.
-- **Exact inversion by Hart’s four-bar linkage.** For bar lengths $a < b$ and a common division ratio $0 < t < 1$, the crossed linkage makes the input and output points inverse to each other in a circle of radius $R$, where $R^2 = t(1-t)(b^2-a^2)$.
-- **Exactness of Kempe’s angle trisector.** The nested linkages force equal signed turns between successive rays. When each turn $\theta$ satisfies $0 < |\theta| < 60^\circ$, the two inner rays trisect the smaller angle between the outer rays.
+Can pin-jointed bars alone (without a straightedge) draw an exact straight line and trisect an arbitrary angle? In his 1877 lecture, Kempe presented Peaucellier’s straight-line cell, Hart’s five-bar inversor, and an eight-bar angle trisector, leaving several non-degeneracy conditions and turn-angle bounds implicit in the diagrams. This directory formalizes nine core claims from the lecture in Lean 4 with machine-checked proofs and accompanies them with verified counterexamples when the implicit hypotheses are dropped.
 
 [Claim-by-claim comparison](ClassicsLean4/Kempe1877/README.md) · [Statements](ClassicsLean4/Kempe1877/Statements.lean) · [Proofs](ClassicsLean4/Kempe1877/) · [Chinese translation](https://yuhangzang.github.io/zh/translations/kempe-straight-line-1877/) · [English write-up](https://yuhangzang.github.io/translations/formalization/kempe-1877/) · [Chinese write-up](https://yuhangzang.github.io/zh/translations/formalization/kempe-1877/)
 

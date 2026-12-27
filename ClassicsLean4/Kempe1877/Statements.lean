@@ -8,7 +8,6 @@ import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 This file holds every definition and claim that needs to be compared with the book. It contains
 no proofs. `Main.lean` proves each claim, `Examples.lean` shows that the hypotheses can be met and
 that the extra ones are needed, and `README.md` sets the claims beside Kempe's words.
-Each claim starts with the number of its row there.
 -/
 
 noncomputable section
@@ -38,18 +37,18 @@ structure PeaucellierCell (L r : ℝ) where
   ne_AB : A ≠ B
   ne_CP : C ≠ P
 
-/-- K1. `O`, `C` and `P` lie on one straight line. -/
+/-- `O`, `C` and `P` lie on one straight line. -/
 def PeaucellierCollinear : Prop :=
   ∀ {L r : ℝ} (cell : PeaucellierCell L r), Collinear ℝ {cell.O, cell.C, cell.P}
 
-/-- K2. `OC · OP = OA² - AP²`. The inner product carries a sign: it is negative when `O` lies between
+/-- `OC · OP = OA² - AP²`. The inner product carries a sign: it is negative when `O` lies between
 `C` and `P`, as in the compact cell of fig. 9. -/
 def PeaucellierProduct : Prop :=
   ∀ {L r : ℝ} (cell : PeaucellierCell L r),
     ⟪cell.C - cell.O, cell.P - cell.O⟫ = L ^ 2 - r ^ 2 ∧
     dist cell.O cell.C * dist cell.O cell.P = |L ^ 2 - r ^ 2|
 
-/-- K3. If the extra bar `QC` is as long as `OQ`, then `P` stays on a fixed line perpendicular
+/-- If the extra bar `QC` is as long as `OQ`, then `P` stays on a fixed line perpendicular
 to `OQ`. -/
 def PeaucellierStraightLine : Prop :=
   ∀ {L r : ℝ} (cell : PeaucellierCell L r) {Q : Plane},
@@ -88,12 +87,12 @@ def O' (t : ℝ) : Plane := (1 - t) • ap.C + t • ap.D
 
 end Antiparallelogram
 
-/-- K4. `O`, `C`, `P` and `O'` lie on one straight line. -/
+/-- `O`, `C`, `P` and `O'` lie on one straight line. -/
 def HartCollinear : Prop :=
   ∀ {a b : ℝ} (ap : Antiparallelogram a b) (t : ℝ),
     Collinear ℝ {ap.O t, ap.C' t, ap.P t, ap.O' t}
 
-/-- K5. All four products named by Kempe are constant, and they are equal. -/
+/-- All four products named by Kempe are constant, and they are equal. -/
 def HartProducts : Prop :=
   ∀ {a b : ℝ} (ap : Antiparallelogram a b) (t : ℝ),
     dist (ap.O t) (ap.C' t) * dist (ap.O t) (ap.P t) = |t * (1 - t) * (b ^ 2 - a ^ 2)| ∧
@@ -101,7 +100,7 @@ def HartProducts : Prop :=
     dist (ap.O t) (ap.C' t) * dist (ap.C' t) (ap.O' t) = |t * (1 - t) * (b ^ 2 - a ^ 2)| ∧
     dist (ap.O t) (ap.P t) * dist (ap.P t) (ap.O' t) = |t * (1 - t) * (b ^ 2 - a ^ 2)|
 
-/-- K6. With the extra bar `QC` as long as `OQ`, Hart's cell also draws a line perpendicular
+/-- With the extra bar `QC` as long as `OQ`, Hart's cell also draws a line perpendicular
 to `OQ`. -/
 def HartStraightLine : Prop :=
   ∀ {a b : ℝ} (ap : Antiparallelogram a b) {t : ℝ} {Q : Plane},
@@ -145,18 +144,18 @@ structure Trisector (a b c d : ℝ) extends Reversor a b c where
   shared' : third.A = small.B
   pinned' : third.E = small.B + ((c ^ 2 / b ^ 2 : ℝ) : ℂ) * (small.E - small.B)
 
-/-- K7. The outer bars make equal and opposite turns with the middle bar. -/
+/-- The outer bars make equal and opposite turns with the middle bar. -/
 def ReversorEqualTurns : Prop :=
   ∀ {a b c : ℝ} (k : Reversor a b c),
     (k.small.B / k.large.B).arg = (k.large.B / k.large.A).arg
 
-/-- K8. Adjacent pointed bars make equal turns. -/
+/-- Adjacent pointed bars make equal turns. -/
 def TrisectorEqualTurns : Prop :=
   ∀ {a b c d : ℝ} (k : Trisector a b c d),
     (k.small.B / k.large.B).arg = (k.large.B / k.large.A).arg ∧
     (k.third.B / k.small.B).arg = (k.large.B / k.large.A).arg
 
-/-- K9. The inner bars trisect the angle between the outer bars, as long as each of the three equal
+/-- The inner bars trisect the angle between the outer bars, as long as each of the three equal
 turns is less than `π / 3`. -/
 def TrisectorTrisects : Prop :=
   ∀ {a b c d : ℝ} (k : Trisector a b c d),
